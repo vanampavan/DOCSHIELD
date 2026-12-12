@@ -524,7 +524,7 @@ DocShield-AI/
 ## 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/docshield-ai.git
+git clone https://github.com/vanampavan/DOCSHIELD.git
 cd docshield-ai
 ```
 
