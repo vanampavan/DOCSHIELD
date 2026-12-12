@@ -74,9 +74,19 @@ def err(msg, code): return jsonify(error=msg), code
 def auth(f):
     @wraps(f)
     def w(*a, **k):
-        p = unsign(request.headers.get("Authorization", "")[7:]); s = p and q("SELECT * FROM sessions WHERE id=? AND revoked=0", p.get("sid")).fetchone()
-        if not p or p.get("typ") != "a" or not s: return err("For your security, please sign in again.", 401)
-        g.uid, g.sid = p["sub"], p["sid"]; q("UPDATE sessions SET seen=? WHERE id=?", time.time(), g.sid); commit(); return f(*a, **k)
+        header = request.headers.get("Authorization", "")
+        if not header.lower().startswith("bearer "):
+            return err("For your security, please sign in again.", 401)
+        p = unsign(header[7:].strip())
+        if not isinstance(p, dict) or p.get("typ") != "a" or not p.get("sub") or not p.get("sid"):
+            return err("For your security, please sign in again.", 401)
+        s = q("SELECT * FROM sessions WHERE id=? AND revoked=0", p["sid"]).fetchone()
+        if not s or s["uid"] != p["sub"]:
+            return err("For your security, please sign in again.", 401)
+        g.uid, g.sid = p["sub"], p["sid"]
+        q("UPDATE sessions SET seen=? WHERE id=?", time.time(), g.sid)
+        commit()
+        return f(*a, **k)
     return w
 def stepup(f):  # sensitive actions need a fresh re-authentication token bound to this user+session
     @wraps(f)
