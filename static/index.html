@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>DocShield AI — Secure Document Vault</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"> <span class="mark">D</span> DocShield <small>AI</small></a><span class="tag">PRIVATE DOCUMENT VAULT</span></header>
+<main class="shell">
+<section class="intro"><p class="eyebrow">SECURITY-FIRST DOCUMENT MANAGEMENT</p><h1>Your documents.<br><em>Under your control.</em></h1><p class="sub">Encrypted storage, multi-factor authentication and controlled sharing in one secure workspace.</p><div class="pills"><span>AES-256-GCM</span><span>Argon2id</span><span>TOTP MFA</span></div></section>
+<section class="panel" id="authPanel">
+<div class="tabs"><button class="tab active" id="loginTab">Sign in</button><button class="tab" id="registerTab">Create account</button></div>
+<div id="message" class="message" role="status"></div>
+<form id="loginForm"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><label>Authenticator code <span class="optional">(if MFA is enabled)</span><input name="code" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label><button class="primary" type="submit">Sign in securely</button></form>
+<form id="registerForm" hidden><label>Your name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" minlength="10" required autocomplete="new-password"><span class="hint">At least 10 characters, including letters and numbers.</span></label><button class="primary" type="submit">Create secure account</button></form>
+<div id="mfaBox" hidden><h3>Enable authenticator MFA</h3><p>Add this account to an authenticator app, then enter its current 6-digit code.</p><code id="totpUri"></code><form id="mfaForm"><label>Authenticator code<input name="code" inputmode="numeric" maxlength="6" required></label><button class="primary">Verify MFA</button></form></div>
+</section>
+<section class="workspace" id="workspace" hidden>
+<div class="workhead"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Document vault</h2></div><button id="logout" class="quiet">Sign out</button></div>
+<div class="upload"><div><strong>Upload a document</strong><p>PDF, JPG or PNG · Maximum 5 MB · Encrypted before storage</p></div><form id="uploadForm"><input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required><select name="category"><option>Other</option><option>Aadhaar</option><option>PAN</option><option>Degree</option><option>Income Certificate</option><option>Passport</option><option>Insurance</option></select><button class="primary">Upload securely</button></form></div>
+<div class="listhead"><h3>Stored documents</h3><button id="refresh" class="quiet">Refresh</button></div><div id="docs" class="docs"></div>
+<p class="disclaimer">Automated checks are indicators only; they do not prove official document authenticity. This free demo uses temporary storage. Do not upload real identity documents or other sensitive files.</p>
+</section>
+<footer>DocShield AI <span>·</span> Secure by design, transparent by default.</footer>
+</main>
+</body></html>
